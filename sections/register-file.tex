@@ -12,10 +12,26 @@
 \section{Register File}
 \label{sec:register-file}
 % 16x8-bit register file med dual read ports og synkron write
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{images//Register/register_top.png}
+    \caption{Register File top}
+    \label{fig:Register_File_top}
+\end{figure}
+\textbf{Rgesister File} udgør den ene halvdel af Datapath, \textbf{Fig \ref{fig:Register_File_top}} viser Register File og de underliggende komponenter som er følgende :
+\begin{itemize}
+    \item \textbf{Destination Decoder} - En 4x16 dekoder som modtager Rwite signal samt adressen på hvilket register som skal skrives til.  
+    \item \textbf{RegisterR16} - En register blok som indeholder 16 registre.
+    \item \textbf{MUXA \& MUXB} - To multiplexer som udvælger hvilke register værdier som skal skrives til output A og B. 
+\end{itemize}
+\noindent
+Hovedopgaverne som Register File udfører er at lagre data fra Function Unit eller inputdata som kommer udefra datapath.
 
 \subsection{Flip-Flop}
 \label{sec:flip-flop}
 % D flip-flop med RESET
+
+
 
 \subsection{8-bit Register}
 \label{sec:8bit-register}
@@ -24,13 +40,6 @@
 \subsection{RegisterR16}
 \label{sec:registerr16}
 % 16 x 8-bit register bank
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=1\linewidth]{images/datapath/image.png}
-    \caption{RegisterR16}
-    \label{fig:registerr16}
-\end{figure}
 
 \subsection{Destination Decoder}
 \label{sec:destination-decoder}

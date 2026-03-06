@@ -11,10 +11,9 @@
 
 \section{Function Unit}
 \label{sec:function-unit}
-Function Unit står for at udføre mikro-operationer på operanderne A og B. Enheden kan udføre både logiske og aritmiske operationer samt right shift og left shift på B operanden.
-\newline
-Function Unit er styret af signalet FS(3:0) som er function select, som bestemmer hvilken mikro operation der udføres. Resultatet af den valgte mikrooperation F(7:0) føres herefter tilbage som D\_Data til 16 x 8 Register File.
-Signalerne V, C, N og Z er signaler der indikerer forskellige forhold ved operationerne: V signalet kommer fra ALU'en og indikerer at vi har haft overflow. C signalet indikerer at vi har en carry out på C(8). Z signalet går høj hvis resultatet af mikrooperationen giver 0 på alle bits. N og Z flagene genereres af NegZero modulet baseret på resultatet F.
+Function Unit står for at udføre mikro-operationer på operanderne A og B. Enheden kan udføre både logiske og aritmiske operationer samt right shift og left shift på B operanden. \\
+Function Unit er styret af signalet FS(3:0) som er function select, som bestemmer hvilken mikro operation der udføres. Resultatet af den valgte mikrooperation F(7:0) føres herefter ind i MUXD. \\
+Signalerne V, C, N og Z er signaler der indikerer forskellige forhold ved operationerne: V flaget kommer fra ALU'en og indikerer at vi har overflow. C flaget går højt hvis vi har en carry out på C(8). V og C flaget kommer fra ALU'en. Z flaget går højt hvis resultatet af mikrooperationen giver 0 på alle bits. N og Z flagene genereres af NegZero modulet.
 
 \begin{figure}[H]
     \centering
@@ -26,14 +25,21 @@ Signalerne V, C, N og Z er signaler der indikerer forskellige forhold ved operat
 \subsection{ALU}
 \label{sec:alu}
 % Arithmetic Logic Unit -- 8-bit adder + logic unit
+ALU modulet står for at udføre
+
 
 \subsubsection{Full Adder}
 \label{sec:full-adder}
-% 1-bit full adder
+% 8 og 1-bit full adder
+8bit full adderen er sammen sat af 8x1bit full adders der fungerer således at 
 
-\subsubsection{8-bit Adder}
-\label{sec:8bit-adder}
-% Ripple-carry adder fra 8 full adders
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Full_adder.png}
+    \caption{Enter Caption}
+    \label{fig:placeholder}
+\end{figure}
 
 \subsubsection{MUX2x1}
 \label{sec:mux2x1}
@@ -41,8 +47,9 @@ Signalerne V, C, N og Z er signaler der indikerer forskellige forhold ved operat
 
 \subsection{Shifter}
 \label{sec:shifter}
-Shifteren er lavet ud fra vores eget design. Den er lavet til at opfylde de givne krav fra opgavebeskrivelsen. HSel signalerne, bliver kørt igennem en XOR gate, som sørger for, at når de 2 bit er ens, vil der ikke ske et shift. Måden vi har opnået det, er ved at inverterer signalet HTemp og AND med den originale B værdi. Når Hsel bitene er forskellige fra hinanden, bliver Htemp 1, det bliver AND med både HSel(0) og HSel(1). På denne måde kan vi sikre at der kun sker det ønskede shift udfra HSel signalet. Det skaber et enable signal i form af enten sr eller sl, disse enable signaler. Selve shiftene sker ved at man ``klister'' et nul på enten MSB eller LSB, og kører de andre bit enten en gang til højre eller venstre, alt efter ønsket shift.
-Til sidst bliver de shiftede og det ikke shiftede signaler samlet i en OR gate. Eftersom at der kun kan være opfyldt en betingelse af gangen, sørger denne OR gate for, at kun det ønskede resultat bliver output H, samtidig med, at alle funktioner kan komme ud gennem samme output.
+Shifteren er designet ud fra vores eget funktionsdiagram og opfylder kravene i opgavebeskrivelsen. HSel‑signalernes to bit føres ind i en XOR‑gate, som sikrer, at der kun sker et shift, når bittene er forskellige. Når de er ens, forbliver Htemp = 0, og der udføres derfor intet shift.\\
+For at opnå dette inverteres HTemp og AND’es med den originale B‑værdi. Når HSel‑bittene er forskellige, bliver Htemp = 1, og dette signal AND’es med både HSel(0) og HSel(1). På den måde dannes to enable‑signaler, sr og sl, som hver især aktiverer henholdsvis et højre‑ eller venstreshift. Disse enable‑signaler trækkes ud til 8 individuelle porte, så hele 8‑bit‑bussen behandles korrekt og alle bit bliver shiftet ens.
+Selve shiftet sker ved at ”klistre” et bit ind på enten MSB eller LSB, mens resten af bittene flyttes én position i den ønskede retning. Til sidst samles både det shiftede og det ikke‑shiftede signal i en OR‑gate. Da kun én betingelse kan være opfyldt ad gangen, sikrer OR‑gaten, at det korrekte resultat altid fremkommer på output H, samtidig med at alle funktioner kan deles om samme udgang.
 
 \begin{figure}[H]
     \centering
@@ -50,8 +57,7 @@ Til sidst bliver de shiftede og det ikke shiftede signaler samlet i en OR gate. 
     \caption{Shifter funktionsdiagram}
     \label{fig:shifter}
 \end{figure}
-
-Efter at have implementeret vores shifter design i Vivado, har vi lavet test bench, for at verificere at den virker som ønsket.
+Efter at have implementeret vores shifter‑design i Vivado, har vi udarbejdet en testbench for at verificere, at modulet fungerer som forventet. \\
 
 \begin{figure}[H]
     \centering
@@ -59,20 +65,19 @@ Efter at have implementeret vores shifter design i Vivado, har vi lavet test ben
     \caption{Test bench for shifter}
     \label{fig:shifter-tb}
 \end{figure}
-
-Vi ser på figur \ref{fig:shifter-tb}, at de opgivede krav, teoretisk set er opfyldt.
+Resultaterne fra simuleringen bekræfter, at designet opfører sig korrekt under alle testede betingelser.
 
 \subsection{Function Select}
 \label{sec:function-select}
-% Dekoder der genererer MF signal ud fra FS(3:0)
+Function select
 
 \subsection{MUX2x1x8 (MUXF)}
 \label{sec:muxf}
-% 8-bit 2-to-1 MUX -- vælger mellem ALU (J) og Shifter (H)
-
-\subsection{NegZero}
+MUXF bruges til at vælge, hvilket resultat der skal sendes videre til MUXD. Her kan resultatet komme enten fra ALU’en eller fra shifteren. Det videresendte resultat bestemmes af function‑select‑signalet MF: Når MF = 1, vælges shifterens output, og når MF = 0, vælges ALU’ens output. Det valgte resultat sendes desuden videre til NegZero‑modulet.
+\subsection{NegZero} 
 \label{sec:negzero}
-% Negative og Zero flag detektion
+negativt eller lig med 0. Det negative flag bestemmes ved at undersøge MSB’en af F: hvis dette bit er 1, tolkes resultatet som et signed negativt tal, og N‑flaget sættes.
+Zero‑detektionen sker ved at alle bit i resultatet AND’es sammen. Det samlede signal inverteres derefter, hvilket giver en logisk 1 på Z‑flaget, når hele resultatet er 0.
 
 \subsection{Function Unit Test}
 \label{sec:function-unit-test}

@@ -15,11 +15,15 @@
 
 \subsection{MUXB}
 \label{sec:muxb}
-% Vælger mellem B\_Data og ConstantIn
+MUXB er en 8-bit 2-to-1 multiplexer, der vælger hvilken operand der føres ind som B-input til Function Unit. Multiplexeren styres af kontrolsignalet MB, som bestemmer om data fra Register File eller en ekstern konstant bruges som operand.
+Når MB er 0, vælges B\_Data fra Register File, som er den værdi der læses fra det register som er valgt af B-adressen. Når MB er 1, vælges ConstantIn, hvilket gør det muligt at bruge en immediate konstant direkte i en mikrooperation.
+MUXB er implementeret som en instans af MUX2x1x8 komponenten, hvor J er forbundet til B\_Data, H til ConstantIn, og MF til MB signalet. Outputtet Bus\_B føres videre som B-operand til Function Unit.
+
 
 \subsection{MUXD}
 \label{sec:muxd}
-% Vælger mellem FU resultat (F) og DataIn
+MUXD er en 8-bit 2-to-1 multiplexer, der vælger hvilken data der skrives tilbage til Register File som D\_Data. Multiplexeren styres af kontrolsignalet MD, som bestemmer om resultatet fra Function Unit (F) eller ekstern data (DataIn) føres videre.
+Når MD er 0, vælges resultatet F fra Function Unit, hvilket bruges ved aritmetiske og logiske operationer. Når MD er 1, vælges DataIn, som gør det muligt at loade ekstern data direkte ind i registrene. MUXD er implementeret som en instans af MUX2x1x8 komponenten, hvor J er forbundet til F\_Out, H til DataIn, og MF til MD signalet.
 
 \subsection{Datapath Test}
 \label{sec:datapath-test}
