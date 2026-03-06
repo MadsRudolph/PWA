@@ -1,3 +1,14 @@
+\ifdefined\mainfile\else
+\documentclass{article}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[a4paper, left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm]{geometry}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\begin{document}
+\fi
+
 \section{Register File}
 \label{sec:register-file}
 % 16x8-bit register file med dual read ports og synkron write
@@ -32,3 +43,7 @@
 \subsection{Register File Test}
 \label{sec:register-file-test}
 % Testbench og verifikation
+
+\ifdefined\mainfile\else
+\end{document}
+\fi

@@ -1,3 +1,14 @@
+\ifdefined\mainfile\else
+\documentclass{article}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[a4paper, left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm]{geometry}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\begin{document}
+\fi
+
 \section{Design Overblik}
 \label{sec:design-overview}
 % Overordnet arkitektur -- PWA-1 blokdiagram, signalflow, kontrolord
@@ -8,3 +19,7 @@
 %     \caption{PWA-1 Datapath blokdiagram}
 %     \label{fig:datapath-overview}
 % \end{figure}
+
+\ifdefined\mainfile\else
+\end{document}
+\fi

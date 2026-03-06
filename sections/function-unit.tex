@@ -1,9 +1,20 @@
+\ifdefined\mainfile\else
+\documentclass{article}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[a4paper, left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm]{geometry}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\begin{document}
+\fi
+
 \section{Function Unit}
 \label{sec:function-unit}
-Function Unit st\aa r for at udf\o re mikro-operationer p\aa{} operanderne A og B. Enheden kan udf\o re b\aa de logiske og aritmiske operationer samt right shift og left shift p\aa{} B operanden.
+Function Unit står for at udføre mikro-operationer på operanderne A og B. Enheden kan udføre både logiske og aritmiske operationer samt right shift og left shift på B operanden.
 \newline
-Function Unit er styret af signalet FS(3:0) som er function select, som bestemmer hvilken mikro operation der udf\o res. Resultatet af den valgte mikrooperation F(7:0) f\o res herefter tilbage som D\_Data til 16 x 8 Register File.
-Signalerne V, C, N og Z er signaler der indikerer forskellige forhold ved operationerne: V signalet kommer fra ALU'en og indikerer at vi har haft overflow. C signalet indikerer at vi har en carry out p\aa{} C(8). Z signalet g\aa r h\o j hvis resultatet af mikrooperationen giver 0 p\aa{} alle bits. N og Z flagene genereres af NegZero modulet baseret p\aa{} resultatet F.
+Function Unit er styret af signalet FS(3:0) som er function select, som bestemmer hvilken mikro operation der udføres. Resultatet af den valgte mikrooperation F(7:0) føres herefter tilbage som D\_Data til 16 x 8 Register File.
+Signalerne V, C, N og Z er signaler der indikerer forskellige forhold ved operationerne: V signalet kommer fra ALU'en og indikerer at vi har haft overflow. C signalet indikerer at vi har en carry out på C(8). Z signalet går høj hvis resultatet af mikrooperationen giver 0 på alle bits. N og Z flagene genereres af NegZero modulet baseret på resultatet F.
 
 \begin{figure}[H]
     \centering
@@ -30,8 +41,8 @@ Signalerne V, C, N og Z er signaler der indikerer forskellige forhold ved operat
 
 \subsection{Shifter}
 \label{sec:shifter}
-Shifteren er lavet ud fra vores eget design. Den er lavet til at opfylde de givne krav fra opgavebeskrivelsen. HSel signalerne, bliver k\o rt igennem en XOR gate, som s\o rger for, at n\aa r de 2 bit er ens, vil der ikke ske et shift. M\aa den vi har opn\aa et det, er ved at inverterer signalet HTemp og AND med den originale B v\ae rdi. N\aa r Hsel bitene er forskellige fra hinanden, bliver Htemp 1, det bliver AND med b\aa de HSel(0) og HSel(1). P\aa{} denne m\aa de kan vi sikre at der kun sker det \o nskede shift udfra HSel signalet. Det skaber et enable signal i form af enten sr eller sl, disse enable signaler. Selve shiftene sker ved at man ``klister'' et nul p\aa{} enten MSB eller LSB, og k\o rer de andre bit enten en gang til h\o jre eller venstre, alt efter \o nsket shift.
-Til sidst bliver de shiftede og det ikke shiftede signaler samlet i en OR gate. Eftersom at der kun kan v\ae re opfyldt en betingelse af gangen, s\o rger denne OR gate for, at kun det \o nskede resultat bliver output H, samtidig med, at alle funktioner kan komme ud gennem samme output.
+Shifteren er lavet ud fra vores eget design. Den er lavet til at opfylde de givne krav fra opgavebeskrivelsen. HSel signalerne, bliver kørt igennem en XOR gate, som sørger for, at når de 2 bit er ens, vil der ikke ske et shift. Måden vi har opnået det, er ved at inverterer signalet HTemp og AND med den originale B værdi. Når Hsel bitene er forskellige fra hinanden, bliver Htemp 1, det bliver AND med både HSel(0) og HSel(1). På denne måde kan vi sikre at der kun sker det ønskede shift udfra HSel signalet. Det skaber et enable signal i form af enten sr eller sl, disse enable signaler. Selve shiftene sker ved at man ``klister'' et nul på enten MSB eller LSB, og kører de andre bit enten en gang til højre eller venstre, alt efter ønsket shift.
+Til sidst bliver de shiftede og det ikke shiftede signaler samlet i en OR gate. Eftersom at der kun kan være opfyldt en betingelse af gangen, sørger denne OR gate for, at kun det ønskede resultat bliver output H, samtidig med, at alle funktioner kan komme ud gennem samme output.
 
 \begin{figure}[H]
     \centering
@@ -40,7 +51,7 @@ Til sidst bliver de shiftede og det ikke shiftede signaler samlet i en OR gate. 
     \label{fig:shifter}
 \end{figure}
 
-Efter at have implementeret vores shifter design i Vivado, har vi lavet test bench, for at verificere at den virker som \o nsket.
+Efter at have implementeret vores shifter design i Vivado, har vi lavet test bench, for at verificere at den virker som ønsket.
 
 \begin{figure}[H]
     \centering
@@ -49,7 +60,7 @@ Efter at have implementeret vores shifter design i Vivado, har vi lavet test ben
     \label{fig:shifter-tb}
 \end{figure}
 
-Vi ser p\aa{} figur \ref{fig:shifter-tb}, at de opgivede krav, teoretisk set er opfyldt.
+Vi ser på figur \ref{fig:shifter-tb}, at de opgivede krav, teoretisk set er opfyldt.
 
 \subsection{Function Select}
 \label{sec:function-select}
@@ -57,7 +68,7 @@ Vi ser p\aa{} figur \ref{fig:shifter-tb}, at de opgivede krav, teoretisk set er 
 
 \subsection{MUX2x1x8 (MUXF)}
 \label{sec:muxf}
-% 8-bit 2-to-1 MUX -- v\ae lger mellem ALU (J) og Shifter (H)
+% 8-bit 2-to-1 MUX -- vælger mellem ALU (J) og Shifter (H)
 
 \subsection{NegZero}
 \label{sec:negzero}
@@ -66,3 +77,7 @@ Vi ser p\aa{} figur \ref{fig:shifter-tb}, at de opgivede krav, teoretisk set er 
 \subsection{Function Unit Test}
 \label{sec:function-unit-test}
 % Testbench og verifikation af samlet FU
+
+\ifdefined\mainfile\else
+\end{document}
+\fi

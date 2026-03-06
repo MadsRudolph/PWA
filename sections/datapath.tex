@@ -1,15 +1,30 @@
+\ifdefined\mainfile\else
+\documentclass{article}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[a4paper, left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm]{geometry}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\begin{document}
+\fi
+
 \section{Datapath}
 \label{sec:datapath}
 % Top-level wiring: RegisterFile -> MUXB -> FunctionUnit -> MUXD -> write-back
 
 \subsection{MUXB}
 \label{sec:muxb}
-% V\ae lger mellem B\_Data og ConstantIn
+% Vælger mellem B\_Data og ConstantIn
 
 \subsection{MUXD}
 \label{sec:muxd}
-% V\ae lger mellem FU resultat (F) og DataIn
+% Vælger mellem FU resultat (F) og DataIn
 
 \subsection{Datapath Test}
 \label{sec:datapath-test}
 % Integrations-testbench -- 19 tests
+
+\ifdefined\mainfile\else
+\end{document}
+\fi
