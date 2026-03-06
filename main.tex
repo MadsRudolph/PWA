@@ -41,19 +41,81 @@
         {Ø}{{\O}}1
         {Å}{{\AA}}1,
 }
-\usepackage{graphicx} % Required for inserting images
 
-\title{PWA}
-\author{Mads Rudolph, Sigurd Christiansen, ikke Andrea Jacobsen og Jonas Jensen}
-\date{Marts 2026}
+\title{Metaldetektor Projekt}
+\author{Andreas Skånning, Jonas Beck Jensen
+\\Mads Rudolph, Sigurd Hestbech Christiansen} 
+\date{Januar 2026}
+
+\newcommand{\mainfile}{}
+\newcommand{\doubleunderline}[1]{\underline{\underline{#1}}}
 
 \begin{document}
 
+% Logo i højre hjørne
+\begin{textblock*}{3cm}(17.5cm,1cm)
+  \includegraphics[scale=0.5]{images/frontpage/dtu_logo.png}
+\end{textblock*}
+
+\maketitle
+
+\begin{center}
+    Kursus 34621 - Electromagnetic sensors and digital signal processing
+\end{center}
+
+\vspace*{0cm}
+\begin{figure}
+    \vspace{-6cm}
+    \hspace{-2cm}
+    \includegraphics[width=1.0\linewidth]{images/frontpage/dtu_retning.png}
+    \label{fig:enter-label}
+\end{figure}
+
+\begin{textblock*}{8cm}(6cm,9cm)
+    \fbox{\includegraphics[scale=0.5]{images/frontpage/dtu_andreas.png}}
+\end{textblock*}
+\begin{textblock*}{14cm}(6cm,12cm) % juster Y-koordinat
+    \textbf{Andreas}
+\end{textblock*}
+\begin{textblock*}{8cm}(6cm,12.4cm) % juster Y-koordinat
+    \textbf{s241123}
+\end{textblock*}
+
+\begin{textblock*}{8cm}(11.8cm,9cm)
+    \fbox{\includegraphics[scale=0.23]{images/frontpage/Mads.png}}
+\end{textblock*}
+\begin{textblock*}{8cm}(11.8cm,12cm) % juster Y-koordinat
+    \textbf{Mads}
+\end{textblock*}
+\begin{textblock*}{8cm}(11.8cm,12.4cm) % juster Y-koordinat
+    \textbf{s246132}
+\end{textblock*}
+
+\begin{textblock*}{8cm}(6cm,13cm)
+    \fbox{\includegraphics[scale=0.49]{frontpage/dtu_jonas.png}}
+\end{textblock*}
+\begin{textblock*}{8cm}(6cm,16cm) % juster Y-koordinat
+    \textbf{Jonas}
+\end{textblock*}
+\begin{textblock*}{8cm}(6cm,16.4cm) % juster Y-koordinat
+    \textbf{s240324}
+\end{textblock*}
+
+\begin{textblock*}{8cm}(11.8cm,13cm)
+    \fbox{\includegraphics[scale=0.5]{frontpage/dtu_sigurd.png}}
+\end{textblock*}
+\begin{textblock*}{8cm}(11.8cm,16.4cm) % juster Y-koordinat
+    \textbf{s245534}
+\end{textblock*}
+\begin{textblock*}{8cm}(11.8cm,16cm) % juster Y-koordinat
+    \textbf{Sigurd}
+\end{textblock*}
+\begin{document}
+\newpage
 \maketitle
 \section{Function Unit}
-Function Unit står for at udføre mikro-operationer på A og B operanter. Selve Function Unit kan udføre både logiske og aritmiske operationer samt right shift og left shift på B operanten. 
-Function Unit er styret af FS(3:0) som er function select, denne vælger hvilken mikrooperation der bliver udført.
-ALU'en står for at lave de logiske og aritmiske 
+Function Unit står for at udføre mikro-operationer på operanderne A og B. Enheden kan udføre både logiske og aritmiske operationer samt right shift og left shift på B operanden. 
+Function Unit er styret af signalet FS(3:0) som er function select, som bestemmer hvilken mikro operation der udføres. Resultatet af den 
 
 \begin{figure}[H]
     \centering
@@ -64,7 +126,7 @@ ALU'en står for at lave de logiske og aritmiske
 
 \section{Shifter}
 Shifteren er lavet ud fra vores eget design. Den er lavet til at opfylde de givne krav fra opgavebeskrivelsen. HSel signalerne, bliver kørt igennem en XOR gate, som sørger for, at når de 2 bit er ens, vil der ikke ske et shift. Måden vi har opnået det, er ved at inverterer signalet HTemp og AND med den originale B værdi. Når Hsel bitene er forskellige fra hianden, bliver Htemp 1, det bliver AND med både HSel(0) og HSel(1). På denne måde kan vi sikre at der kun sker det ønskede shift udfra HSel signalet. Det skaber et enable signal i form af enten sr eller sl, disse enable signaler. Selve shiftene sker ved at man at man "klister" et ned på enten MSB eller LSB, og kører de andre bit enten en gang til højre eller venstre, alt efter ønsket shift.
-Til sidst bliver de shiftede og det ikke shiftede signaler samlet i en OR gate. Eftersom at der kun kan være opfyldt en betingelse af gangen, sørger denne OR gate for, at kun det ønskede resultat bliver output H, samtidig med, at alle funktioner kan komme ud 
+Til sidst bliver de shiftede og det ikke shiftede signaler samlet i en OR gate. Eftersom at der kun kan være opfyldt en betingelse af gangen, sørger denne OR gate for, at kun det ønskede resultat bliver output H, samtidig med, at alle funktioner kan komme ud gennem samme output.
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.4\linewidth]{Shifter.png}
@@ -72,6 +134,14 @@ Til sidst bliver de shiftede og det ikke shiftede signaler samlet i en OR gate. 
     \label{fig:placeholder}
 \end{figure}
 
+Efter at have implementeret vores shifter design i Vivado, har vi lavet test bench, for at verificere at den virker som ønsket.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{TestbenchShifter.png}
+    \caption{Test bench for shifter}
+    \label{fig:placeholder}
+\end{figure}
+Vi ser på figur 3, at de opgivede krav, teoretisk set er opfyldt.
 
 
 
