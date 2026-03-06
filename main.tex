@@ -13,9 +13,9 @@
             citecolor=blue,     % Citations in blue
             urlcolor=blue]{hyperref} % URLs in blue
 
-% C code listing style configuration
-\lstdefinestyle{ccode}{
-    language=C,
+% VHDL listing style configuration
+\lstdefinestyle{vhdl}{
+    language=VHDL,
     basicstyle=\footnotesize\ttfamily,
     keywordstyle=\color{blue}\bfseries,
     commentstyle=\color{green!60!black}\itshape,
@@ -42,9 +42,9 @@
         {Å}{{\AA}}1,
 }
 
-\title{Metaldetektor Projekt}
-\author{Andreas Skånning, Jonas Beck Jensen
-\\Mads Rudolph, Sigurd Hestbech Christiansen} 
+\title{PWA -- Programmable Word Architecture}
+\author{Andreas Sk\aa nning (s241123), Jonas Beck Jensen (s240324)
+\\Mads Rudolph (s246132), Sigurd Hestbech Christiansen (s245534)}
 \date{Marts 2026}
 
 \newcommand{\mainfile}{}
@@ -52,107 +52,82 @@
 
 \begin{document}
 
-% Logo i højre hjørne
+% ============================================================
+%  FORSIDE
+% ============================================================
+
+% Logo i h\o jre hj\o rne
 \begin{textblock*}{3cm}(17.5cm,1cm)
-  \includegraphics[scale=0.5]{frontpage/dtu_logo.png}
+  \includegraphics[scale=0.5]{images/frontpage/dtu_logo.png}
 \end{textblock*}
 
 \maketitle
 
 \begin{center}
-    Kursus 62711 - Design of digital systems
+    Kursus 62711 -- Design of Digital Systems
 \end{center}
 
 \vspace*{0cm}
 \begin{figure}
     \vspace{-6cm}
     \hspace{-2cm}
-    \includegraphics[width=1.0\linewidth]{frontpage/dtu_retning.png}
-    \label{fig:enter-label}
+    \includegraphics[width=1.0\linewidth]{images/frontpage/dtu_retning.png}
+    \label{fig:frontpage}
 \end{figure}
 
 \begin{textblock*}{8cm}(6cm,9cm)
-    \fbox{\includegraphics[scale=0.5]{frontpage/dtu_andreas.png}}
+    \fbox{\includegraphics[scale=0.5]{images/frontpage/dtu_andreas.png}}
 \end{textblock*}
-\begin{textblock*}{14cm}(6cm,12cm) % juster Y-koordinat
+\begin{textblock*}{14cm}(6cm,12cm)
     \textbf{Andreas}
 \end{textblock*}
-\begin{textblock*}{8cm}(6cm,12.4cm) % juster Y-koordinat
+\begin{textblock*}{8cm}(6cm,12.4cm)
     \textbf{s241123}
 \end{textblock*}
 
 \begin{textblock*}{8cm}(11.8cm,9cm)
-    \fbox{\includegraphics[scale=0.23]{frontpage/Mads.png}}
+    \fbox{\includegraphics[scale=0.23]{images/frontpage/Mads.png}}
 \end{textblock*}
-\begin{textblock*}{8cm}(11.8cm,12cm) % juster Y-koordinat
+\begin{textblock*}{8cm}(11.8cm,12cm)
     \textbf{Mads}
 \end{textblock*}
-\begin{textblock*}{8cm}(11.8cm,12.4cm) % juster Y-koordinat
+\begin{textblock*}{8cm}(11.8cm,12.4cm)
     \textbf{s246132}
 \end{textblock*}
 
 \begin{textblock*}{8cm}(6cm,13cm)
-    \fbox{\includegraphics[scale=0.49]{frontpage/dtu_jonas.png}}
+    \fbox{\includegraphics[scale=0.49]{images/frontpage/dtu_jonas.png}}
 \end{textblock*}
-\begin{textblock*}{8cm}(6cm,16cm) % juster Y-koordinat
+\begin{textblock*}{8cm}(6cm,16cm)
     \textbf{Jonas}
 \end{textblock*}
-\begin{textblock*}{8cm}(6cm,16.4cm) % juster Y-koordinat
+\begin{textblock*}{8cm}(6cm,16.4cm)
     \textbf{s240324}
 \end{textblock*}
 
 \begin{textblock*}{8cm}(11.8cm,13cm)
-    \fbox{\includegraphics[scale=0.5]{frontpage/dtu_sigurd.png}}
+    \fbox{\includegraphics[scale=0.5]{images/frontpage/dtu_sigurd.png}}
 \end{textblock*}
-\begin{textblock*}{8cm}(11.8cm,16.4cm) % juster Y-koordinat
-    \textbf{s245534}
-\end{textblock*}
-\begin{textblock*}{8cm}(11.8cm,16cm) % juster Y-koordinat
+\begin{textblock*}{8cm}(11.8cm,16cm)
     \textbf{Sigurd}
 \end{textblock*}
+\begin{textblock*}{8cm}(11.8cm,16.4cm)
+    \textbf{s245534}
+\end{textblock*}
 
+% ============================================================
+%  INDHOLD
+% ============================================================
 \newpage
-\maketitle
-\section{Function Unit}
-Function Unit står for at udføre mikro-operationer på operanderne A og B. Enheden kan udføre både logiske og aritmiske operationer samt right shift og left shift på B operanden. 
-\newline
-Function Unit er styret af signalet FS(3:0) som er function select, som bestemmer hvilken mikro operation der udføres. Resultatet af den valgte mikrooperation F(7:0) føres herefter tilbage som D\_Data til 16 x 8 Register File. 
-Signalerne V, C, N og Z er signaler der indikerer forskellige forhold ved operationerne: V signalet kommer fra ALU'en indikerer at vi har haft overflow. C signalet indikerer at vi har en carry out. 
+\tableofcontents
+\newpage
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=1\linewidth]{FU.png}
-    \caption{Function Unit}
-    \label{fig:placeholder}
-\end{figure}
-
-\section{Shifter}
-Shifteren er lavet ud fra vores eget design. Den er lavet til at opfylde de givne krav fra opgavebeskrivelsen. HSel signalerne, bliver kørt igennem en XOR gate, som sørger for, at når de 2 bit er ens, vil der ikke ske et shift. Måden vi har opnået det, er ved at inverterer signalet HTemp og AND med den originale B værdi. Når Hsel bitene er forskellige fra hianden, bliver Htemp 1, det bliver AND med både HSel(0) og HSel(1). På denne måde kan vi sikre at der kun sker det ønskede shift udfra HSel signalet. Det skaber et enable signal i form af enten sr eller sl, disse enable signaler. Selve shiftene sker ved at man at man "klister" et ned på enten MSB eller LSB, og kører de andre bit enten en gang til højre eller venstre, alt efter ønsket shift.
-Til sidst bliver de shiftede og det ikke shiftede signaler samlet i en OR gate. Eftersom at der kun kan være opfyldt en betingelse af gangen, sørger denne OR gate for, at kun det ønskede resultat bliver output H, samtidig med, at alle funktioner kan komme ud gennem samme output.
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.4\linewidth]{Shifter.png}
-    \caption{Shifter funktionsdiagram}
-    \label{fig:placeholder}
-\end{figure}
-Efter at have implementeret vores shifter design i Vivado, har vi lavet test bench, for at verificere at den virker som ønsket.
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\linewidth]{TestbenchShifter.png}
-    \caption{Test bench for shifter}
-    \label{fig:placeholder}
-\end{figure}
-Vi ser på figur 3, at de opgivede krav, teoretisk set er opfyldt.
-
-\subsection{RegisterR16}
-
-
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=1\linewidth]{image.png}
-    \caption{Enter Caption}
-    \label{fig:placeholder}
-\end{figure}
+\input{sections/introduktion}
+\input{sections/design-overblik}
+\input{sections/register-file}
+\input{sections/function-unit}
+\input{sections/datapath}
+\input{sections/syntese}
+\input{sections/konklusion}
 
 \end{document}
