@@ -45,7 +45,7 @@
 \title{Metaldetektor Projekt}
 \author{Andreas Skånning, Jonas Beck Jensen
 \\Mads Rudolph, Sigurd Hestbech Christiansen} 
-\date{Januar 2026}
+\date{Marts 2026}
 
 \newcommand{\mainfile}{}
 \newcommand{\doubleunderline}[1]{\underline{\underline{#1}}}
@@ -54,25 +54,25 @@
 
 % Logo i højre hjørne
 \begin{textblock*}{3cm}(17.5cm,1cm)
-  \includegraphics[scale=0.5]{images/frontpage/dtu_logo.png}
+  \includegraphics[scale=0.5]{frontpage/dtu_logo.png}
 \end{textblock*}
 
 \maketitle
 
 \begin{center}
-    Kursus 34621 - Electromagnetic sensors and digital signal processing
+    Kursus 62711 - Design of digital systems
 \end{center}
 
 \vspace*{0cm}
 \begin{figure}
     \vspace{-6cm}
     \hspace{-2cm}
-    \includegraphics[width=1.0\linewidth]{images/frontpage/dtu_retning.png}
+    \includegraphics[width=1.0\linewidth]{frontpage/dtu_retning.png}
     \label{fig:enter-label}
 \end{figure}
 
 \begin{textblock*}{8cm}(6cm,9cm)
-    \fbox{\includegraphics[scale=0.5]{images/frontpage/dtu_andreas.png}}
+    \fbox{\includegraphics[scale=0.5]{frontpage/dtu_andreas.png}}
 \end{textblock*}
 \begin{textblock*}{14cm}(6cm,12cm) % juster Y-koordinat
     \textbf{Andreas}
@@ -82,7 +82,7 @@
 \end{textblock*}
 
 \begin{textblock*}{8cm}(11.8cm,9cm)
-    \fbox{\includegraphics[scale=0.23]{images/frontpage/Mads.png}}
+    \fbox{\includegraphics[scale=0.23]{frontpage/Mads.png}}
 \end{textblock*}
 \begin{textblock*}{8cm}(11.8cm,12cm) % juster Y-koordinat
     \textbf{Mads}
@@ -110,12 +110,14 @@
 \begin{textblock*}{8cm}(11.8cm,16cm) % juster Y-koordinat
     \textbf{Sigurd}
 \end{textblock*}
-\begin{document}
+
 \newpage
 \maketitle
 \section{Function Unit}
 Function Unit står for at udføre mikro-operationer på operanderne A og B. Enheden kan udføre både logiske og aritmiske operationer samt right shift og left shift på B operanden. 
-Function Unit er styret af signalet FS(3:0) som er function select, som bestemmer hvilken mikro operation der udføres. Resultatet af den 
+\newline
+Function Unit er styret af signalet FS(3:0) som er function select, som bestemmer hvilken mikro operation der udføres. Resultatet af den valgte mikrooperation F(7:0) føres herefter tilbage som D\_Data til 16 x 8 Register File. 
+Signalerne V, C, N og Z er signaler der indikerer forskellige forhold ved operationerne: V signalet kommer fra ALU'en indikerer at vi har haft overflow. C signalet indiker
 
 \begin{figure}[H]
     \centering
@@ -143,7 +145,7 @@ Efter at have implementeret vores shifter design i Vivado, har vi lavet test ben
 \end{figure}
 Vi ser på figur 3, at de opgivede krav, teoretisk set er opfyldt.
 
-
+\subsection{RegisterR16}
 
 
 
