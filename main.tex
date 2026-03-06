@@ -117,7 +117,7 @@
 Function Unit står for at udføre mikro-operationer på operanderne A og B. Enheden kan udføre både logiske og aritmiske operationer samt right shift og left shift på B operanden. 
 \newline
 Function Unit er styret af signalet FS(3:0) som er function select, som bestemmer hvilken mikro operation der udføres. Resultatet af den valgte mikrooperation F(7:0) føres herefter tilbage som D\_Data til 16 x 8 Register File. 
-Signalerne V, C, N og Z er signaler der indikerer forskellige forhold ved operationerne: V signalet kommer fra ALU'en indikerer at vi har haft overflow. C signalet indiker
+Signalerne V, C, N og Z er signaler der indikerer forskellige forhold ved operationerne: V signalet kommer fra ALU'en indikerer at vi har haft overflow. C signalet indikerer at vi har en carry out. 
 
 \begin{figure}[H]
     \centering
@@ -135,7 +135,6 @@ Til sidst bliver de shiftede og det ikke shiftede signaler samlet i en OR gate. 
     \caption{Shifter funktionsdiagram}
     \label{fig:placeholder}
 \end{figure}
-
 Efter at have implementeret vores shifter design i Vivado, har vi lavet test bench, for at verificere at den virker som ønsket.
 \begin{figure}[H]
     \centering
