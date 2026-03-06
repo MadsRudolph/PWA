@@ -3,7 +3,7 @@
 Function Unit st\aa r for at udf\o re mikro-operationer p\aa{} operanderne A og B. Enheden kan udf\o re b\aa de logiske og aritmiske operationer samt right shift og left shift p\aa{} B operanden.
 \newline
 Function Unit er styret af signalet FS(3:0) som er function select, som bestemmer hvilken mikro operation der udf\o res. Resultatet af den valgte mikrooperation F(7:0) f\o res herefter tilbage som D\_Data til 16 x 8 Register File.
-Signalerne V, C, N og Z er signaler der indikerer forskellige forhold ved operationerne: V signalet kommer fra ALU'en og indikerer at vi har haft overflow. C signalet indikerer carry fra adderen. N og Z flagene genereres af NegZero modulet baseret p\aa{} resultatet F.
+Signalerne V, C, N og Z er signaler der indikerer forskellige forhold ved operationerne: V signalet kommer fra ALU'en og indikerer at vi har haft overflow. C signalet indikerer at vi har en carry out p\aa{} C(8). Z signalet g\aa r h\o j hvis resultatet af mikrooperationen giver 0 p\aa{} alle bits. N og Z flagene genereres af NegZero modulet baseret p\aa{} resultatet F.
 
 \begin{figure}[H]
     \centering
