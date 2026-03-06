@@ -60,7 +60,7 @@
 \maketitle
 
 \begin{center}
-    Kursus 62711 - Design of digital systems
+     \textbf{Kursus 62711 - Design of digital systems}
 \end{center}
 
 \vspace*{0cm}
@@ -111,13 +111,18 @@
     \textbf{Sigurd}
 \end{textblock*}
 
+\vspace{10cm}
+\begin{center}
+     \textbf{Gruppe 3}
+\end{center}
+
 \newpage
 \maketitle
 \section{Function Unit}
 Function Unit står for at udføre mikro-operationer på operanderne A og B. Enheden kan udføre både logiske og aritmiske operationer samt right shift og left shift på B operanden. 
 \newline
 Function Unit er styret af signalet FS(3:0) som er function select, som bestemmer hvilken mikro operation der udføres. Resultatet af den valgte mikrooperation F(7:0) føres herefter tilbage som D\_Data til 16 x 8 Register File. 
-Signalerne V, C, N og Z er signaler der indikerer forskellige forhold ved operationerne: V signalet kommer fra ALU'en indikerer at vi har haft overflow. C signalet indikerer at vi har en carry out. 
+Signalerne V, C, N og Z er signaler der indikerer forskellige forhold ved operationerne: V signalet kommer fra ALU'en indikerer at vi har haft overflow. C signalet indikerer at vi har en carry out på C(8). Z signalet går høj hvis resultatet af mikrooperationen giver 0 på alle bits. 
 
 \begin{figure}[H]
     \centering
