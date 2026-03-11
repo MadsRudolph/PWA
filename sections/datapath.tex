@@ -29,6 +29,19 @@ Når MD er 0, vælges resultatet F fra Function Unit, hvilket bruges ved aritmet
 \label{sec:datapath-test}
 % Integrations-testbench -- 19 tests
 
+Vi har lavet en testbench, som tester at Datapath fungerer korrekt. 
+\textbf{Fig \ref{fig:Datapath_sim}} viser simuleringen af den samlede Datapath. 
+Simuleringen tester, at Datapath kan udføre alle funktionerne fra 
+funktionstabellerne i opgavebeskrivelsen og bekræfter dermed, at vores 
+implementering virker som forventet.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{images//datapath/Datapath_sim.png}
+    \caption{Simulering af Datapath}
+    \label{fig:Datapath_sim}
+\end{figure}
+
 \ifdefined\mainfile\else
 \end{document}
 \fi

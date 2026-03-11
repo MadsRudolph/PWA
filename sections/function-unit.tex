@@ -11,39 +11,83 @@
 
 \section{Function Unit}
 \label{sec:function-unit}
-Function Unit står for at udføre mikro-operationer på operanderne A og B. Enheden kan udføre både logiske og aritmiske operationer samt right shift og left shift på B operanden. \\
-Function Unit er styret af signalet FS(3:0) som er function select, som bestemmer hvilken mikro operation der udføres. Resultatet af den valgte mikrooperation F(7:0) føres herefter ind i MUXD. \\
-Signalerne V, C, N og Z er signaler der indikerer forskellige forhold ved operationerne: V flaget kommer fra ALU'en og indikerer at vi har overflow. C flaget går højt hvis vi har en carry out på C(8). V og C flaget kommer fra ALU'en. Z flaget går højt hvis resultatet af mikrooperationen giver 0 på alle bits. N og Z flagene genereres af NegZero modulet.
-
+Function Unit udfører mikro-operationer på operanderne A og B. Enheden kan udføre både logiske og aritmiske operationer samt right shift og left shift på B operanden. \\
+Function Unit er styret af signalet FS(3:0) (function select), som bestemmer hvilken mikro-operation der udføres. Resultatet af den valgte mikro-operation F(7:0) føres herefter ind i MUXD. \\
+Signalerne V, C, Z og N er flag der bliver sat ved forskellige forhold under operationen: \\
+\begin{itemize}
+\item V flaget kommer fra ALU'en og går højt hvis vi har aritmisk overflow.
+\item C flaget kommer fra ALU'en og går højt hvis vi har en \textbf{carry out} på \textbf{C(8)}.
+\item Z flaget går højt hvis resultatet på F(7:0) er lig 0.
+\item N flaget går højt hvis F(7:0) er et negativt resultat dvs. F(7) = N. 
+\end{itemize}
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\linewidth]{images/function-unit/FU.png}
-    \caption{Function Unit}
+    \caption{Function Unit blok diagram}
     \label{fig:function-unit}
 \end{figure}
 
 \subsection{ALU}
 \label{sec:alu}
 % Arithmetic Logic Unit -- 8-bit adder + logic unit
-ALU modulet står for at udføre
+ALU modulet står for at udføre både aritmiske og logiske operationer. De aritmiske operationer er udført af en 8x1-bit full adder som er beskrevet i næste afsnit. De logiske operationer følger den sandhedstabel der er opgivet i opgavebeskrivelsen. Vi kan med JSel(3 downto 0) som styresignaler styre hvilken af de 4 logiske operationer ALU'en udfører. \\
+Hver af de fire logiske funktioner (A OR B, A AND B, A XOR B og NOT A) genereres parallelt. JSel‑signalet fungerer herefter som et selektionssignal, der bestemmer, hvilken af de logiske outputs der skal sendes videre til J‑bussen. I praksis sker dette ved, at JSel‑bittene aktiverer én af de fire logiske veje gennem AND‑gates, hvorefter alle disse samles i en OR‑gate. \\
+Det betyder, at kun den funktion, som matcher mønsteret på JSel, bliver ført ud.\\
+Figuren nedenfor viser strukturen: de fire logiske operationer beregnes først, og JSel‑bittene bruges derefter til at vælge det aktive resultat.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{ALU_logic.png}
+    \caption{ALU Logic operation}
+    \label{fig:placeholder}
+\end{figure}
+\noindent De aritmetiske operationer i ALU’en er implementeret direkte ud fra funktionsdiagrammet, som blev gennemgået i Lesson 3. Diagrammet angiver, hvordan hver 1‑bit full‑adder skal forsynes med de korrekte signaler for at kunne udføre addition og subtraction i 2’s komplement. Vi har taget strukturen fra diagrammet og omsat den én‑til‑én til VHDL i Vivado.
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{ALUArit.png}
+    \caption{Funktionsdiagram for aritmetiske funktioner for ALU }
+    \label{fig:placeholder}
+\end{figure}
+\noindent Til sidst har vi samlet de aritmetiske og logiske operationer, som, de bliver valgt JSel(3), som styre hvilken operation bliver lukket igennem. 
+
+
+\noindent Nedenfor ses testbench af ALU'en og det er tydeligt at se at den opfører sig som forventet. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{ALU_TB.png}
+    \caption{ALU TB}
+    \label{fig:placeholder}
+\end{figure}
 
 \subsubsection{Full Adder}
 \label{sec:full-adder}
 % 8 og 1-bit full adder
-8bit full adderen er sammen sat af 8x1bit full adders der fungerer således at 
-
-
-\begin{figure}
+8-bit full adderen er sat sammen af 8x1-bit full adders der hver består af to half adders. måden den fungerer på er at ved det pågældende bit nummer (i), tages den binære værdi af operanderne A og B og føres ind på indgangene i den første half adder. For at vi i resultatet på samme bitnummer S(i) får et logisk 1 kræver det at enten kun en af operanderne er logisk 1 eller at begge operander samt carry in (Ci) er logisk 1. og for at vores carry out (Ci+1) bliver logisk 1 skal 2 eller 3 af A, B og Ci være logisk 1.\\
+\newpage\noindent Nedenfor ses det logiske design af 1-bit full-adderen. Designet er inspireret af full adder designet fra slideshow 62711\_lesson2\_f2026 slide 5. 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{Full_adder_dia.png}
+    \caption{1bit full adder}
+    \label{fig:placeholder}
+\end{figure}
+\newpage
+\noindent Herunder ses implementeringen af 8x1-bit full-adders med en enkelt 1-bit full adder expanderet så man kan se det logiske indhold.
+\begin{figure}[H]
     \centering
     \includegraphics[width=1\linewidth]{Full_adder.png}
-    \caption{Enter Caption}
+    \caption{8 bit full adder funktions diagram}
     \label{fig:placeholder}
 \end{figure}
 
-\subsubsection{MUX2x1}
-\label{sec:mux2x1}
-% 1-bit 2-to-1 MUX brugt i ALU B-input logik
+\noindent Efter at have implementeret 8x1-bit full-adderen har vi lavet en test bench og vi kan konkludere at den virker efter hensigten.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{TB_Full_adder.png}
+    \caption{Full-adder TB}
+    \label{fig:placeholder}
+\end{figure}
 
 \subsection{Shifter}
 \label{sec:shifter}
@@ -57,7 +101,7 @@ Selve shiftet sker ved at ”klistre” et bit ind på enten MSB eller LSB, mens
     \caption{Shifter funktionsdiagram}
     \label{fig:shifter}
 \end{figure}
-Efter at have implementeret vores shifter‑design i Vivado, har vi udarbejdet en testbench for at verificere, at modulet fungerer som forventet. \\
+\noindent Efter at have implementeret vores shifter‑design i Vivado, har vi udarbejdet en testbench for at verificere, at modulet fungerer som forventet. \\
 
 \begin{figure}[H]
     \centering
@@ -65,23 +109,60 @@ Efter at have implementeret vores shifter‑design i Vivado, har vi udarbejdet e
     \caption{Test bench for shifter}
     \label{fig:shifter-tb}
 \end{figure}
-Resultaterne fra simuleringen bekræfter, at designet opfører sig korrekt under alle testede betingelser.
+\noindent Resultaterne fra simuleringen bekræfter, at designet opfører sig korrekt under alle testede betingelser.
 
 \subsection{Function Select}
 \label{sec:function-select}
-Function select
+Function‑select‑signalet bruges til at generere MF‑signalet. MF dannes ved at AND’e FS(3) og FS(2), hvilket sikrer, at MF kun bliver aktivt for de funktioner, hvor begge bit er sat. Dette signal anvendes efterfølgende til at vælge mellem ALU’ens og shifterens output.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{FuncSelFunc.png}
+    \caption{Funktionsdiagram for Function Select}
+    \label{fig:placeholder}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{FuntionSelectTB.png}
+    \caption{Testbench for function select}
+    \label{fig:placeholder}
+\end{figure}
+Testbenchen for function select viser at fungere som forventet.
 
 \subsection{MUX2x1x8 (MUXF)}
 \label{sec:muxf}
-MUXF bruges til at vælge, hvilket resultat der skal sendes videre til MUXD. Her kan resultatet komme enten fra ALU’en eller fra shifteren. Det videresendte resultat bestemmes af function‑select‑signalet MF: Når MF = 1, vælges shifterens output, og når MF = 0, vælges ALU’ens output. Det valgte resultat sendes desuden videre til NegZero‑modulet.
+MUXF bruges til at vælge, hvilket resultat der skal sendes videre til MUXD. Her kan resultatet komme enten fra ALU’en eller shifteren. Det videresendte resultat bestemmes af MF‑signalet: Når MF = 1, vælges shifterens output, og når MF = 0, vælges ALU’ens output. Det valgte resultat sendes desuden videre til NegZero‑modulet.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{MUXFFunc.png}
+    \caption{Funktionsdiagram for MUXF}
+    \label{fig:placeholder}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{MUXFtb.png}
+    \caption{Test bench for MUXF}
+    \label{fig:placeholder}
+\end{figure}
+Test bench for MUXF viser, at den fungere som forventet.
+
 \subsection{NegZero} 
 \label{sec:negzero}
-negativt eller lig med 0. Det negative flag bestemmes ved at undersøge MSB’en af F: hvis dette bit er 1, tolkes resultatet som et signed negativt tal, og N‑flaget sættes.
-Zero‑detektionen sker ved at alle bit i resultatet AND’es sammen. Det samlede signal inverteres derefter, hvilket giver en logisk 1 på Z‑flaget, når hele resultatet er 0.
+NegZero‑modulet modtager resultatet fra MUXF og sætter N‑ og Z‑flagene for at indikere, om resultatet er negativt eller lig med 0. Det negative flag bestemmes ved at undersøge MSB’en af F: Hvis dette bit er 1, tolkes resultatet som et signed negativt tal, og N‑flaget sættes.
+Zero‑detektionen sker ved at AND’e alle bit i resultatet. Det samlede signal inverteres derefter, hvilket giver en logisk 1 på Z‑flaget, når hele resultatet er 0.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{NegZero.png}
+    \caption{Funktionsdiagram for NegZero}
+    \label{fig:placeholder}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{NegZeroTB.png}
+    \caption{Test bench for NegZero}
+    \label{fig:placeholder}
+\end{figure}
+Test bench for NegZero viser at den fungere som forventet.
 
-\subsection{Function Unit Test}
-\label{sec:function-unit-test}
-% Testbench og verifikation af samlet FU
 
 \ifdefined\mainfile\else
 \end{document}
