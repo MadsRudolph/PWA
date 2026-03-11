@@ -21,14 +21,41 @@
     \caption{Register File top}
     \label{fig:Register_File_top}
 \end{figure}
-Rgesister File udgør den ene halvdel af Datapath, \textbf{Fig \ref{fig:Register_File_top}} viser Register File og de underliggende komponenter som er følgende :
+Register File udgør den ene halvdel af Datapath, \textbf{Fig \ref{fig:Register_File_top}} viser Register File og de underliggende komponenter som er følgende:
 \begin{itemize}
-    \item \textbf{Destination Decoder} - En 4x16 dekoder som modtager Rwite signal samt adressen på hvilket register som skal skrives til.  
+    \item \textbf{Destination Decoder} - En 4x16 dekoder som modtager Write signal samt adressen på hvilket register som skal skrives til.
     \item \textbf{RegisterR16} - En register blok som indeholder 16 registre.
-    \item \textbf{MUXA \& MUXB} - To multiplexer som udvælger hvilke register værdier som skal skrives til output A og B. 
+    \item \textbf{MUXA \& MUXB} - To multiplexer som udvælger hvilke register værdier som skal skrives til output A og B.
 \end{itemize}
 \noindent
 Hovedopgaverne som Register File udfører er at lagre data fra Function Unit eller inputdata som kommer udefra datapath.
+
+\subsection{Timing Diagram --- Register Transfer}
+\label{sec:timing-diagram}
+
+For at illustrere, hvordan en skrivning til Register File foregår, beskrives her et eksempel med DA = 1010 (register R10).
+
+\noindent
+Forløbet er som følger:
+\begin{enumerate}
+    \item \textbf{Opsætningsfase:} Kontrolsignalerne sættes: RW = 1, DA = \texttt{"1010"}, og D\_Data indeholder den ønskede værdi (fx \texttt{0x42}).
+    \item \textbf{Destination Decoder:} Da RW = 1, dekoder DD adressen DA = 1010 til Load(10) = 1, mens alle øvrige Load-signaler forbliver 0.
+    \item \textbf{Opadgående clock-kant:} Ved den opadgående flanke af CLK overføres D\_Data til register R10, da Load(10) er aktiv. Alle andre registre beholder deres nuværende værdi, da deres respektive Load-signaler er 0.
+    \item \textbf{Efter clock-kanten:} R10 indeholder nu den nye værdi. Hvis AA eller BA peger på register 10, vil A\_Data eller B\_Data afspejle den opdaterede værdi.
+\end{enumerate}
+
+\noindent
+Hvis RW = 0 i stedet, vil Destination Decoder producere Load = \texttt{0x0000} uanset DA-værdien, og ingen registre opdateres --- selv ved en opadgående clock-kant.
+
+\noindent
+\textbf{Fig \ref{fig:timing-diagram}} viser simuleringen af dette forløb. Testbenchen anvender \texttt{assert}-statements til at verificere hvert trin automatisk. Den tilhørende testbench-kode og det fulde simuleringslog kan ses i \textbf{Appendix \ref{sec:appendix-timing-log}}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{images/Register/timing_diagram.png}
+    \caption{Timing diagram for skrivning til register R10 (DA = 1010)}
+    \label{fig:timing-diagram}
+\end{figure}
 
 \subsection{D-Flip-Flop}
 \label{sec:flip-flop}

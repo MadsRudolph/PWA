@@ -27,6 +27,51 @@ Signalerne V, C, Z og N er flag der bliver sat ved forskellige forhold under ope
     \label{fig:function-unit}
 \end{figure}
 
+\subsection{Eksempelberegninger}
+\label{sec:fu-examples}
+
+For at demonstrere Function Unit's funktionalitet er der i \textbf{Tabel \ref{tab:fu-examples}} vist konkrete eksempler på addition, subtraktion (2's komplement), XOR og shift left med de tilhørende styresignaler og flag-værdier.
+
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \begin{tabular}{c|c|c|c|c|c|c|c|c|c|c|l}
+        \textbf{\#} & \textbf{FS} & \textbf{J\_Sel} & \textbf{H\_Sel} & \textbf{MF} & \textbf{A} & \textbf{B} & \textbf{F} & \textbf{V} & \textbf{C} & \textbf{N} & \textbf{Z} \\
+        \hline
+        \multicolumn{12}{l}{\textit{Addition (A + B), FS = 0010}} \\
+        \hline
+        1 & 0010 & 0010 & XX & 0 & 03h & 02h & 05h & 0 & 0 & 0 & 0 \\
+        2 & 0010 & 0010 & XX & 0 & 7Fh & 01h & 80h & 1 & 0 & 1 & 0 \\
+        3 & 0010 & 0010 & XX & 0 & FFh & 01h & 00h & 0 & 1 & 0 & 1 \\
+        \hline
+        \multicolumn{12}{l}{\textit{Subtraktion (A + $\overline{B}$ + 1), FS = 0101}} \\
+        \hline
+        4 & 0101 & 0101 & XX & 0 & 08h & 03h & 05h & 0 & 1 & 0 & 0 \\
+        5 & 0101 & 0101 & XX & 0 & 03h & 08h & FBh & 0 & 0 & 1 & 0 \\
+        6 & 0101 & 0101 & XX & 0 & 80h & 01h & 7Fh & 1 & 1 & 0 & 0 \\
+        \hline
+        \multicolumn{12}{l}{\textit{XOR (A $\oplus$ B), FS = 1010}} \\
+        \hline
+        7 & 1010 & 1X10 & XX & 0 & AAh & 55h & FFh & 0 & 0 & 1 & 0 \\
+        \hline
+        \multicolumn{12}{l}{\textit{Shift Left (sl B), FS = 1110}} \\
+        \hline
+        8 & 1110 & XXXX & 10 & 1 & --  & 55h & AAh & -- & -- & 1 & 0 \\
+    \end{tabular}
+    \caption{Eksempelberegninger for Function Unit med flag-værdier. V og C er kun meningsfulde når MF = 0 (ALU-output valgt).}
+    \label{tab:fu-examples}
+\end{table}
+
+\noindent
+\textbf{Bemærkninger til tabellen:}
+\begin{itemize}
+    \item \textbf{Eksempel 2:} $127 + 1 = 128$, men i signed 8-bit er 128 = $-128$ (overflow). V = 1 da carry ind i MSB $\neq$ carry ud af MSB.
+    \item \textbf{Eksempel 3:} $-1 + 1 = 0$. Carry out C = 1, men intet overflow (V = 0). Z = 1 da resultatet er nul.
+    \item \textbf{Eksempel 5:} $3 - 8 = -5$ (FBh i 2's komplement). C = 0 indikerer borrow.
+    \item \textbf{Eksempel 6:} $-128 - 1 = -129$, som ikke kan repræsenteres i signed 8-bit. V = 1 (overflow).
+    \item \textbf{Eksempel 8:} Ved shift left er V og C fra ALU'en ikke relevante, da MF = 1 vælger shifterens output.
+\end{itemize}
+
 \subsection{ALU}
 \label{sec:alu}
 % Arithmetic Logic Unit -- 8-bit adder + logic unit
