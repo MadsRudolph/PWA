@@ -83,7 +83,7 @@ Figuren nedenfor viser strukturen: de fire logiske operationer beregnes først, 
     \centering
     \includegraphics[width=1\linewidth]{images/function-unit/ALU_logic.png}
     \caption{ALU Logic operation}
-    \label{fig:placeholder}
+    \label{fig:alu-logic}
 \end{figure}
 \noindent De aritmetiske operationer i ALU’en er implementeret direkte ud fra funktionsdiagrammet, som blev gennemgået i Lesson 3. Diagrammet angiver, hvordan hver 1‑bit full‑adder skal forsynes med de korrekte signaler for at kunne udføre addition og subtraction i 2’s komplement. Vi har taget strukturen fra diagrammet og omsat den én‑til‑én til VHDL i Vivado.
 
@@ -91,7 +91,7 @@ Figuren nedenfor viser strukturen: de fire logiske operationer beregnes først, 
     \centering
     \includegraphics[width=0.5\linewidth]{images/function-unit/ALUArit.png}
     \caption{Funktionsdiagram for aritmetiske funktioner for ALU }
-    \label{fig:placeholder}
+    \label{fig:alu-arit}
 \end{figure}
 \noindent Til sidst har vi samlet de aritmetiske og logiske operationer, som, de bliver valgt JSel(3), som styre hvilken operation bliver lukket igennem. 
 
@@ -102,7 +102,7 @@ Figuren nedenfor viser strukturen: de fire logiske operationer beregnes først, 
     \centering
     \includegraphics[width=1\linewidth]{images/function-unit/ALU_TB.png}
     \caption{ALU TB}
-    \label{fig:placeholder}
+    \label{fig:alu-tb}
 \end{figure}
 
 \subsubsection{Full Adder}
@@ -114,7 +114,7 @@ Figuren nedenfor viser strukturen: de fire logiske operationer beregnes først, 
     \centering
     \includegraphics[width=0.5\linewidth]{images/function-unit/Full_adder_dia.png}
     \caption{1bit full adder}
-    \label{fig:placeholder}
+    \label{fig:full-adder-dia}
 \end{figure}
 \newpage
 \noindent Herunder ses implementeringen af 8x1-bit full-adders med en enkelt 1-bit full adder expanderet så man kan se det logiske indhold.
@@ -122,7 +122,7 @@ Figuren nedenfor viser strukturen: de fire logiske operationer beregnes først, 
     \centering
     \includegraphics[width=1\linewidth]{images/function-unit/Full_adder.png}
     \caption{8 bit full adder funktions diagram}
-    \label{fig:placeholder}
+    \label{fig:full-adder-8bit}
 \end{figure}
 
 \noindent Efter at have implementeret 8x1-bit full-adderen har vi lavet en test bench og vi kan konkludere at den virker efter hensigten.
@@ -131,7 +131,7 @@ Figuren nedenfor viser strukturen: de fire logiske operationer beregnes først, 
     \centering
     \includegraphics[width=1\linewidth]{images/function-unit/TB_Full_adder.png}
     \caption{Full-adder TB}
-    \label{fig:placeholder}
+    \label{fig:full-adder-tb}
 \end{figure}
 
 \subsection{Shifter}
@@ -163,13 +163,13 @@ Function‑select‑signalet bruges til at generere MF‑signalet. MF dannes ved
     \centering
     \includegraphics[width=0.5\linewidth]{images/function-unit/FuncSelFunc.png}
     \caption{Funktionsdiagram for Function Select}
-    \label{fig:placeholder}
+    \label{fig:funcsel-dia}
 \end{figure}
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\linewidth]{images/function-unit/FuntionSelectTB.png}
     \caption{Testbench for function select}
-    \label{fig:placeholder}
+    \label{fig:funcsel-tb}
 \end{figure}
 Testbenchen for function select viser at fungere som forventet.
 
@@ -180,13 +180,13 @@ MUXF bruges til at vælge, hvilket resultat der skal sendes videre til MUXD. Her
     \centering
     \includegraphics[width=0.5\linewidth]{images/function-unit/MUXFFunc.png}
     \caption{Funktionsdiagram for MUXF}
-    \label{fig:placeholder}
+    \label{fig:muxf-dia}
 \end{figure}
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\linewidth]{images/function-unit/MUXFtb.png}
     \caption{Test bench for MUXF}
-    \label{fig:placeholder}
+    \label{fig:muxf-tb}
 \end{figure}
 Test bench for MUXF viser, at den fungere som forventet.
 
@@ -194,17 +194,17 @@ Test bench for MUXF viser, at den fungere som forventet.
 \label{sec:negzero}
 NegZero‑modulet modtager resultatet fra MUXF og sætter N‑ og Z‑flagene for at indikere, om resultatet er negativt eller lig med 0. Det negative flag bestemmes ved at undersøge MSB’en af F: Hvis dette bit er 1, tolkes resultatet som et signed negativt tal, og N‑flaget sættes.
 Zero‑detektionen sker ved at AND’e alle bit i resultatet. Det samlede signal inverteres derefter, hvilket giver en logisk 1 på Z‑flaget, når hele resultatet er 0.
-\begin{figure}
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.5\linewidth]{images/function-unit/NegZero.png}
     \caption{Funktionsdiagram for NegZero}
-    \label{fig:placeholder}
+    \label{fig:negzero-dia}
 \end{figure}
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\linewidth]{images/function-unit/NegZeroTB.png}
     \caption{Test bench for NegZero}
-    \label{fig:placeholder}
+    \label{fig:negzero-tb}
 \end{figure}
 Test bench for NegZero viser at den fungere som forventet.
 
