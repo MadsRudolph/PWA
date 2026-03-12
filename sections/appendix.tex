@@ -70,6 +70,76 @@ Process: /RegisterFile_timing_tb/STIM
 \noindent
 Alle fire faser bestod uden fejl, hvilket bekræfter at Register File'en korrekt håndterer skrivning, blokering ved RW = 0, og isolation mellem registre.
 
+\subsection{Datapath Testbench -- Simuleringslog}
+\label{sec:appendix-datapath-log}
+
+Herunder ses konsol-outputtet fra Vivado xsim for \texttt{Datapath\_tb}. Testbenchen verificerer alle 16 mikrooperationer fra funktionstabellen samt MUXB, flag-signaler og write-back som beskrevet i \textbf{Afsnit \ref{sec:datapath-test}}.
+
+\begin{lstlisting}[style=vhdl, language={}, title={Vivado xsim konsol-output -- Datapath\_tb}]
+Time resolution is 1 ps
+
+Note: TEST 1: Reset clears all registers
+Note: TEST 1 PASSED                          Time: 31 ns
+
+Note: TEST 2: Load registers via DataIn
+Note: TEST 2 PASSED                          Time: 83 ns
+
+Note: TEST 3: F = A (transfer)
+Note: TEST 3 PASSED                          Time: 104 ns
+
+Note: TEST 4: F = A + 1
+Note: TEST 4 PASSED                          Time: 125 ns
+
+Note: TEST 5: F = A + B
+Note: TEST 5 PASSED                          Time: 146 ns
+
+Note: TEST 6: F = A + B + 1
+Note: TEST 6 PASSED                          Time: 167 ns
+
+Note: TEST 7: F = A + not B
+Note: TEST 7 PASSED                          Time: 188 ns
+
+Note: TEST 8: F = A - B
+Note: TEST 8 PASSED                          Time: 209 ns
+
+Note: TEST 9: F = A - 1
+Note: TEST 9 PASSED                          Time: 230 ns
+
+Note: TEST 10: F = A OR B
+Note: TEST 10 PASSED                         Time: 251 ns
+
+Note: TEST 11: F = A AND B
+Note: TEST 11 PASSED                         Time: 272 ns
+
+Note: TEST 12: F = A XOR B
+Note: TEST 12 PASSED                         Time: 293 ns
+
+Note: TEST 13: F = NOT A
+Note: TEST 13 PASSED                         Time: 314 ns
+
+Note: TEST 14: F = B (shift pass-through)
+Note: TEST 14 PASSED                         Time: 335 ns
+
+Note: TEST 15: F = sr B (shift right)
+Note: TEST 15 PASSED                         Time: 356 ns
+
+Note: TEST 16: F = sl B (shift left)
+Note: TEST 16 PASSED                         Time: 377 ns
+
+Note: TEST 17: MUXB selects ConstantIn
+Note: TEST 17 PASSED                         Time: 398 ns
+
+Note: TEST 18: Flag checks
+Note: TEST 18 PASSED                         Time: 422 ns
+
+Note: TEST 19: Write-back loop RF -> FU -> RF
+Note: TEST 19 PASSED                         Time: 454 ns
+
+Note: ALL TESTS PASSED                       Time: 454 ns
+\end{lstlisting}
+
+\noindent
+Alle 19 tests bestod uden fejl, hvilket bekræfter at den samlede Datapath fungerer korrekt i henhold til specifikationen.
 
 \ifdefined\mainfile\else
 \end{document}

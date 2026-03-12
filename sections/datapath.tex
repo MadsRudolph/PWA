@@ -29,11 +29,43 @@ Når MD er 0, vælges resultatet F fra Function Unit, hvilket bruges ved aritmet
 \label{sec:datapath-test}
 % Integrations-testbench -- 19 tests
 
-Vi har lavet en testbench, som tester at Datapath fungerer korrekt. 
-\textbf{Fig \ref{fig:Datapath_sim}} viser simuleringen af den samlede Datapath. 
-Simuleringen tester, at Datapath kan udføre alle funktionerne fra 
-funktionstabellerne i opgavebeskrivelsen og bekræfter dermed, at vores 
-implementering virker som forventet.
+Vi har lavet en samlet testbench med 19 automatiserede tests, som verificerer hele Datapath mod funktionstabellen i opgavebeskrivelsen. Testbenchen anvender \texttt{assert}-statements, så hvert trin enten bestås eller fejler med en tydelig besked i konsollen. \textbf{Fig \ref{fig:Datapath_sim}} viser simuleringen, og det fulde konsol-output kan ses i \textbf{Appendix \ref{sec:appendix-datapath-log}}.
+
+\noindent
+De 19 tests dækker følgende:
+
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \begin{tabular}{c|l|l}
+        \textbf{Test} & \textbf{Beskrivelse} & \textbf{FS / Funktion} \\
+        \hline
+        1  & Reset nulstiller alle registre        & -- \\
+        2  & Indlæsning via DataIn (MD = 1)        & -- \\
+        3  & F = A (transfer)                      & 0000 \\
+        4  & F = A + 1                             & 0001 \\
+        5  & F = A + B                             & 0010 \\
+        6  & F = A + B + 1                         & 0011 \\
+        7  & F = A + $\overline{\text{B}}$          & 0100 \\
+        8  & F = A $-$ B (A + $\overline{\text{B}}$ + 1) & 0101 \\
+        9  & F = A $-$ 1                           & 0110 \\
+        10 & F = A OR B                            & 1000 \\
+        11 & F = A AND B                           & 1001 \\
+        12 & F = A XOR B                           & 1010 \\
+        13 & F = NOT A                             & 1011 \\
+        14 & F = B (shifter pass-through)          & 1100 \\
+        15 & F = sr B (shift right)                & 1101 \\
+        16 & F = sl B (shift left)                 & 1110 \\
+        17 & MUXB vælger ConstantIn (MB = 1)       & 0010 \\
+        18 & Flag-check (V, C, N, Z)               & 0010 \\
+        19 & Write-back loop: RF $\rightarrow$ FU $\rightarrow$ RF & 0010 \\
+    \end{tabular}
+    \caption{Oversigt over de 19 Datapath-tests}
+    \label{tab:datapath-tests}
+\end{table}
+
+\noindent
+Alle 19 tests bestod uden fejl, hvilket bekræfter at den samlede Datapath korrekt udfører samtlige mikrooperationer fra funktionstabellen, at MUXB og MUXD vælger de rigtige datakilder, at flag-signalerne (V, C, N, Z) genereres korrekt, samt at write-back til Register File fungerer som forventet.
 
 \begin{figure}[H]
     \centering
