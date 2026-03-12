@@ -25,7 +25,7 @@ Register File udgør den ene halvdel af Datapath, \textbf{Fig \ref{fig:Register_
 \begin{itemize}
     \item \textbf{Destination Decoder} - En 4x16 dekoder som modtager Write signal samt adressen på hvilket register som skal skrives til.
     \item \textbf{RegisterR16} - En register blok som indeholder 16 registre.
-    \item \textbf{MUXA \& MUXB} - To multiplexer som udvælger hvilke register værdier som skal skrives til output A og B.
+    \item \textbf{MUXA \& MUXB} - To multiplexer som udvælger hvilke register værdier som skal skrives til output A\_Data og B\_Data.
 \end{itemize}
 \noindent
 Hovedopgaverne som Register File udfører er at lagre data fra Function Unit eller inputdata som kommer udefra datapath.
@@ -111,7 +111,7 @@ Dette er en simpel måde at implementere et enable-signal på. Det tillader en D
     \begin{tabular}{p{2.5cm}|p{4.5cm}}
         \textbf{Tidspunkt} & \textbf{Test parametre} \\
         \hline
-        0 ns $\rightarrow$ 10 ns & Output (\texttt{Y}) følger input \texttt{Q} \\
+        0 ns $\rightarrow$ 20 ns & Output (\texttt{Y}) følger input \texttt{Q} \\
         \hline
         20 ns $\rightarrow$ 35 ns & Output (\texttt{Y}) følger input \texttt{D} \\
     \end{tabular}
@@ -129,7 +129,7 @@ Dette er en simpel måde at implementere et enable-signal på. Det tillader en D
 \subsection{8-bit Register}
 \label{sec:8bit-register}
 
-8-bit parallel-registrerene som RegisterR16 indeholder, er sammensat af otte 1-bit registre som det på \textbf{Fig \ref{fig:1_bit_register_diagram}}. Hvert af de 1-bit registre modtager et enkelt bit fra \texttt{D\_Data}-bussen, som varierer fra indeks 0 til 7.
+8-bit parallel-registrerene som RegisterR16 indeholder, er sammensat af otte 1-bit registre som det på \textbf{Fig \ref{fig:1_bit_register_diagram}}. Hvert af de 1-bit registre modtager et enkelt bit fra D\_Data-bussen, som varierer fra indeks 0 til 7.
 
 \subsection{RegisterR16}
 \label{sec:registerr16}
